@@ -13,6 +13,9 @@
 <meta property="og:url" content="https://redcard-eg.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#241A2B">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "ريدكارد RedCard", "url": "https://redcard-eg.github.io/", "logo": "https://redcard-eg.github.io/img/favicon.png", "image": "https://redcard-eg.github.io/img/og.jpg", "description": "كروشيه هاند ميد في مصر: كوفيات وإكسسوارات جاهزة وبالطلب، والدفع عند الاستلام.", "areaServed": "EG", "currenciesAccepted": "EGP", "paymentAccepted": "Cash on delivery", "sameAs": ["https://www.instagram.com/redcard.eg", "https://www.tiktok.com/@redcard.eg"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "بدفع إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "القطع الجاهزة: كاش للمندوب وإنت بتستلم، من غير أي دفع مقدم. القطع اللي بتتعمل مخصوص ليك: دفعة تأكيد بنص سعرها قبل ما نبدأ، والباقي عند الاستلام."}}, {"@type": "Question", "name": "الأوردر بيوصل في قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "من 2 لـ4 أيام عمل عن طريق البريد المصري، لحد البيت أو من أقرب مكتب بريد."}}, {"@type": "Question", "name": "القطعة المعمولة بالطلب بتاخد قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "غالبًا من 3 لـ5 أيام بعد دفعة التأكيد، وبعدها الشحن."}}, {"@type": "Question", "name": "أقدر أطلب أكتر من حاجة في نفس الأوردر؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، ضيف كل اللي عاوزه للسلة، وهتدفع شحن مرة واحدة بس."}}, {"@type": "Question", "name": "لو القطعة وصلت مش زي الصورة؟", "acceptedAnswer": {"@type": "Answer", "text": "افتح الشحنة قدام المندوب. لو فيه أي مشكلة، ارفضها وقتها ومش هتدفع تمنها."}}]}</script>
+<link rel="canonical" href="https://redcard-eg.github.io/">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,6 +59,7 @@
   .btn.outline:hover{background:var(--ink);color:#fff}
   .btn.wa{background:var(--wa)}
   .btn.wa:hover{background:#17804A}
+  .btn.msgr{background:linear-gradient(135deg,#0A7CFF,#A033FF)}
   .btn.ink{background:var(--ink)}
   .btn.ink:hover{background:#3A2C42}
 
@@ -95,7 +99,7 @@
   .top{display:none}
   body.L-compact .top.compact,body.L-shop .top.shop,body.L-banner .top.banner{display:block}
   .top.compact{padding:30px 22px 6px;text-align:center}
-  .top.compact h1{font-size:clamp(26px,3.6vw,40px);font-weight:800;margin-bottom:6px}
+  .top.compact h1,.top.compact .h1x{font-size:clamp(26px,3.6vw,40px);font-weight:800;margin-bottom:6px}
   .top.compact p{color:var(--ink-2);font-size:16px;margin:0 auto 14px;max-width:34em}
   .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   .pills span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
@@ -375,7 +379,7 @@
 
 <main id="top">
   <section class="top compact">
-    <h1>كروشيه هاند ميد، يتعمل على مزاجك</h1>
+    <h2 class="h1x">كروشيه هاند ميد، يتعمل على مزاجك</h2>
     <p>كل القطع اللي تحت متاحة فورًا، ولو عاوز لون أو مقاس تاني نعملهولك مخصوص.</p>
     <div class="pills"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ادفع لما تستلم</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>عاين قبل ما تدفع</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>شحن لكل مصر</span></div>
   </section>
@@ -617,6 +621,18 @@ $("#grid").addEventListener("click", e => {
   addToCart(p.id, 1, ""); added();
 });
 renderGrid();
+/* ---------- بيانات المنتجات لجوجل (Schema) ---------- */
+try {
+  const base = "https://redcard-eg.github.io/";
+  const ld = { "@context": "https://schema.org", "@type": "ItemList", "itemListElement": PRODUCTS.map((p, i) => ({
+    "@type": "ListItem", "position": i + 1, "item": { "@type": "Product", "name": p.name,
+      "image": p.imgs.map(x => base + x), "description": (p.feats || []).join("، ") || p.name,
+      "brand": { "@type": "Brand", "name": "ريدكارد" }, "url": base + "#p-" + p.id,
+      "offers": { "@type": "Offer", "price": String(p.price), "priceCurrency": "EGP",
+        "availability": "https://schema.org/InStock", "url": base + "#p-" + p.id } } })) };
+  const el = document.createElement("script"); el.type = "application/ld+json"; el.textContent = JSON.stringify(ld);
+  document.head.appendChild(el);
+} catch (e) {}
 
 /* ---------- cart (saved in this browser) ---------- */
 let cart = [];
@@ -772,38 +788,32 @@ ${ship.id === "post" ? "الاستلام من مكتب بريد: " : "العنو
     $("#waGo").addEventListener("click", () => { cart = []; save(); });
     return;
   }
+  /* الطلب بيتبعت في رسالة على ماسنجر (أو إنستجرام)، ونسخة احتياطية على الإيميل في الخلفية */
   const ref = "RC-" + Date.now().toString().slice(-6);
-  $("#dTitle").textContent = "بنبعت طلبك...";
-  $("#db").innerHTML = `<div class="done"><p class="mini">لحظة واحدة...</p></div>`;
-  $("#df").innerHTML = "";
-  const body = { _subject: `طلب جديد ${ref} - ${name} - ${sub + fee} جنيه`, _template: "box", _captcha: "false",
-    "رقم الطلب": ref, "الاسم": name, "الموبايل": phone, "المحافظة": gov, "طريقة الاستلام": ship.name,
-    "العنوان": addr, "الإجمالي": `${sub + fee} جنيه`, "تفاصيل الطلب": msg };
-  const ok = () => {
+  const full = `رقم الطلب: ${ref}\n` + msg;
+  if (typeof ORDER_EMAIL === "string" && ORDER_EMAIL) {
+    fetch("https://formsubmit.co/ajax/" + ORDER_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ _subject: `طلب جديد ${ref} - ${name} - ${sub + fee} جنيه`, _template: "box", _captcha: "false", "تفاصيل الطلب": full }) }).catch(() => {});
+  }
+  const mLink = MESSENGER + (MESSENGER.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(full);
+  $("#dTitle").textContent = "فاضل خطوة واحدة";
+  $("#db").innerHTML = `<div class="done" style="text-align:right">
+      <div class="ok" style="margin-inline:auto">${BIGCHECK}</div>
+      <h3 style="font-size:20px;margin-bottom:6px;text-align:center">ابعتلنا الطلب في رسالة عشان يوصلنا</h3>
+      <p class="mini" style="margin-bottom:12px;text-align:center">دوس الزرار: الطلب هيتنسخ وماسنجر هيفتح. لو الرسالة مش مكتوبة لوحدها، دوس مطوّل في خانة الكتابة واختار <b>لصق</b> وابعت. وهنكلمك على <span dir="ltr">${esc(phone)}</span> نأكد معاك قبل الشحن.</p>
+      <textarea class="field" id="ordTxt" rows="7" readonly style="font-size:13px">${esc(full)}</textarea>
+      <a class="btn msgr" id="msgGo" href="${mLink}" target="_blank" rel="noopener" style="width:100%;margin-top:12px">ابعت الطلب على ماسنجر</a>
+      <a class="btn outline" id="igGo" href="${INSTAGRAM}" target="_blank" rel="noopener" style="width:100%;margin-top:8px">أو ابعته على إنستجرام</a></div>`;
+  $("#df").innerHTML = `<a class="btn outline" href="#products" data-close>رجوع للمتجر</a>`;
+  const copyOrder = () => {
+    $("#ordTxt").select();
+    try { document.execCommand("copy"); } catch (e) {}
+    if (navigator.clipboard) navigator.clipboard.writeText(full).catch(() => {});
+    toast("اتنسخ الطلب ✅ الصقه في الرسالة وابعته");
     cart = []; save();
-    $("#dTitle").textContent = "طلبك وصلنا";
-    $("#db").innerHTML = `<div class="done"><div class="ok">${BIGCHECK}</div>
-      <h3 style="font-size:21px;margin-bottom:6px">شكرًا يا ${esc(name.split(" ")[0])}، طلبك وصلنا ✅</h3>
-      <p style="font-family:var(--display);font-size:17px;margin-bottom:8px">رقم الطلب: <b dir="ltr">${ref}</b></p>
-      <p class="mini" style="margin-bottom:18px">هنكلمك على <span dir="ltr">${esc(phone)}</span> نأكد معاك الطلب قبل الشحن. ولو عندك أي سؤال ابعتلنا رسالة.</p>
-      <a class="btn outline" href="${MESSENGER}" target="_blank" rel="noopener" style="width:100%">ابعتلنا رسالة على ماسنجر</a></div>`;
-    $("#df").innerHTML = `<a class="btn outline" href="#products" data-close>رجوع للمتجر</a>`;
   };
-  const fail = () => {
-    $("#dTitle").textContent = "ابعتلنا الطلب في رسالة";
-    $("#db").innerHTML = `<div class="done" style="text-align:right">
-      <p class="mini" style="margin-bottom:10px">الطلب ماتبعتش بسبب مشكلة في الاتصال. انسخه وابعتهولنا في رسالة على ماسنجر أو إنستجرام:</p>
-      <textarea class="field" id="ordTxt" rows="9" readonly style="font-size:13px">${esc(msg)}</textarea>
-      <button class="btn" id="cpGo" style="width:100%;margin-top:12px">انسخ الطلب وافتح ماسنجر</button>
-      <a class="btn outline" href="${INSTAGRAM}" target="_blank" rel="noopener" style="width:100%;margin-top:8px">أو ابعته على إنستجرام</a></div>`;
-    $("#df").innerHTML = `<a class="btn outline" href="#products" data-close>رجوع للمتجر</a>`;
-    $("#cpGo").onclick = async () => {
-      try { await navigator.clipboard.writeText(msg); } catch (e) { $("#ordTxt").select(); document.execCommand("copy"); }
-      toast("اتنسخ الطلب، الصقه في الرسالة"); window.open(MESSENGER, "_blank", "noopener");
-    };
-  };
-  fetch("https://formsubmit.co/ajax/" + ORDER_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body) })
-    .then(r => r.json()).then(j => (j && (j.success === true || j.success === "true")) ? ok() : fail()).catch(fail);
+  $("#msgGo").addEventListener("click", copyOrder);
+  $("#igGo").addEventListener("click", copyOrder);
 }
 $("#cartOv").addEventListener("click", e => {
   const t = e.target.closest("button,a") || e.target;

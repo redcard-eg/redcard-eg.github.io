@@ -39,7 +39,10 @@ window.REDCARD_DATA = {
       "name": "هيد باند",
       "price": 160,
       "tag": "",
-      "cats": [],
+      "cats": [
+        "handmade",
+        "gifts"
+      ],
       "imgs": [
         "img/pmwmhqeepcc6.jpg"
       ],
@@ -55,7 +58,10 @@ window.REDCARD_DATA = {
       "name": "جراب للنضارة",
       "price": 75,
       "tag": "",
-      "cats": [],
+      "cats": [
+        "handmade",
+        "gifts"
+      ],
       "imgs": [
         "img/pmwmhonmqa7r.jpg",
         "img/pmwmhonowtyo.jpg"
@@ -71,7 +77,10 @@ window.REDCARD_DATA = {
       "name": "لكلوك اطفال",
       "price": 100,
       "tag": "",
-      "cats": [],
+      "cats": [
+        "handmade",
+        "gifts"
+      ],
       "imgs": [
         "img/pmwmhmfyx49i.jpg",
         "img/pmwmhmg10458.jpg"
@@ -89,7 +98,10 @@ window.REDCARD_DATA = {
       "name": "كوفيه بني صوف",
       "price": 200,
       "tag": "",
-      "cats": [],
+      "cats": [
+        "handmade",
+        "gifts"
+      ],
       "imgs": [
         "img/pmwmhkomoncb.jpg"
       ],
@@ -241,7 +253,7 @@ window.REDCARD_DATA = {
       "id": "pmwm442iib47",
       "name": "الفواحه الترند الحديثه",
       "price": 1200,
-      "tag": "الاكثر مبيعا",
+      "tag": "جديد",
       "cats": [
         "decor",
         "home",
@@ -334,7 +346,7 @@ window.REDCARD_DATA = {
       "name": "عرض قطعتين: أباجورة كريستال + فواحة ترطيب",
       "price": 850,
       "old": 1200,
-      "tag": "الأكثر طلبًا",
+      "tag": "جديد",
       "cats": [
         "decor",
         "gifts"
