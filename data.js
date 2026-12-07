@@ -339,7 +339,8 @@ window.REDCARD_DATA = {
           "عايزة ريحة حلوة ومود دافئ في بيتك؟ اطلبيها دلوقتي وخلي المكان يشعّ راحة وجمال! 💛",
           ""
         ]
-      ]
+      ],
+      "hidden": true
     },
     {
       "id": "lamp",
@@ -389,7 +390,8 @@ window.REDCARD_DATA = {
           "بلد الصنع",
           "الصين"
         ]
-      ]
+      ],
+      "hidden": true
     },
     {
       "id": "printer",
@@ -456,7 +458,8 @@ window.REDCARD_DATA = {
           "بلد الصنع",
           "الصين"
         ]
-      ]
+      ],
+      "hidden": true
     },
     {
       "id": "ship",
@@ -499,7 +502,8 @@ window.REDCARD_DATA = {
           "الكهربا",
           "DC 24V"
         ]
-      ]
+      ],
+      "hidden": true
     },
     {
       "id": "cloud",
@@ -559,7 +563,8 @@ window.REDCARD_DATA = {
           "الخامة",
           "ABS آمنة"
         ]
-      ]
+      ],
+      "hidden": true
     },
     {
       "id": "mug",
@@ -606,7 +611,8 @@ window.REDCARD_DATA = {
           "التنظيف",
           "سهل، من غير ما تغمر الجزء الكهربائي في المية"
         ]
-      ]
+      ],
+      "hidden": true
     },
     {
       "id": "fan",
@@ -664,7 +670,8 @@ window.REDCARD_DATA = {
           "الخامة",
           "بلاستيك قوي"
         ]
-      ]
+      ],
+      "hidden": true
     }
   ]
 };
