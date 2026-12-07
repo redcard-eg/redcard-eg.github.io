@@ -790,16 +790,22 @@ ${items}
       <p class="mini">رقم طلبك: <b dir="ltr">${ref}</b> · الدفع عند الاستلام بعد ما تعاين</p></div>`;
     $("#df").innerHTML = `<a class="btn outline" href="#products" data-close>رجوع للمتجر</a>`;
   };
-  if (!navigator.onLine) { btn.disabled = false; btn.textContent = "تأكيد الطلب"; err.textContent = "النت مقطوع. اتأكد إن النت شغال ودوس تأكيد الطلب تاني."; return; }
-  /* بيتبعت كفورم عادي في إطار مخفي (أضمن من ajax) */
-  let fr = document.getElementById("ordFrame");
-  if (!fr) { fr = document.createElement("iframe"); fr.name = fr.id = "ordFrame"; fr.style.display = "none"; document.body.appendChild(fr); }
-  const fm = document.createElement("form"); fm.method = "POST"; fm.action = "https://formsubmit.co/" + ORDER_EMAIL; fm.target = "ordFrame"; fm.acceptCharset = "UTF-8"; fm.style.display = "none";
-  Object.entries(fields).forEach(([k, v]) => { const i = document.createElement("textarea"); i.name = k; i.value = v; fm.appendChild(i); });
-  document.body.appendChild(fm);
-  let fin = false; const finish = () => { if (fin) return; fin = true; fm.remove(); done(); };
-  fr.onload = finish; setTimeout(finish, 4000);
-  fm.submit();
+  const fail = () => { btn.disabled = false; btn.textContent = "تأكيد الطلب"; err.innerHTML = `الطلب ماوصلش، اتأكد إن النت شغال ودوس تأكيد الطلب تاني. ولو المشكلة فضلت، <a href="${MESSENGER}" target="_blank" rel="noopener">ابعتلنا رسالة على الصفحة</a>.`; };
+  if (!navigator.onLine) return fail();
+  /* نسخة احتياطية على FormSubmit في الخلفية (فورم عادي في إطار مخفي) */
+  try {
+    let fr = document.getElementById("ordFrame");
+    if (!fr) { fr = document.createElement("iframe"); fr.name = fr.id = "ordFrame"; fr.style.display = "none"; document.body.appendChild(fr); }
+    const fm = document.createElement("form"); fm.method = "POST"; fm.action = "https://formsubmit.co/" + ORDER_EMAIL; fm.target = "ordFrame"; fm.acceptCharset = "UTF-8"; fm.style.display = "none";
+    Object.entries(fields).forEach(([k, v]) => { const i = document.createElement("textarea"); i.name = k; i.value = v; fm.appendChild(i); });
+    document.body.appendChild(fm); fm.submit(); setTimeout(() => fm.remove(), 3000);
+  } catch (e) {}
+  if (typeof WEB3FORMS_KEY !== "string" || !WEB3FORMS_KEY) { setTimeout(done, 1500); return; }
+  /* الأساسي: Web3Forms، وبنتأكد إن الطلب وصل فعلًا */
+  const w = { access_key: WEB3FORMS_KEY, subject: fields._subject, from_name: "موقع ريدكارد", botcheck: "" };
+  Object.entries(fields).forEach(([k, v]) => { if (!k.startsWith("_")) w[k] = v; });
+  fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(w) })
+    .then(r => r.json()).then(j => j && j.success ? done() : fail()).catch(fail);
 }
 $("#cartOv").addEventListener("click", e => {
   const t = e.target.closest("button,a") || e.target;
