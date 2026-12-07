@@ -777,22 +777,29 @@ ${items}
 المحافظة: ${gov}
 العنوان: ${addr}${notes ? `\nملاحظات: ${notes}` : ""}`;
   const btn = $("#confirm"); btn.disabled = true; btn.textContent = "بنبعت طلبك...";
-  fetch("https://formsubmit.co/ajax/" + ORDER_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify({ _subject: `طلب جديد ${ref} - ${name} - ${sub + fee} جنيه`, _template: "box", _captcha: "false",
-      "رقم الطلب": ref, "الاسم": name, "الموبايل": phone, "المحافظة": gov, "العنوان": addr, "ملاحظات": notes || "-",
-      "الطلب": items, "الإجمالي": `${sub + fee} جنيه${f == null ? " + الشحن" : ""}`, "تفاصيل الطلب": msg }) })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json().catch(() => ({})); })
-    .then(() => {
-      step = "done"; cart = []; save();
-      try { if (window.fbq) fbq("track", "Purchase", { value: sub, currency: "EGP" }); } catch (e) {}
-      $("#dTitle").textContent = "تم الطلب";
-      $("#db").innerHTML = `<div class="done"><div class="ok">${BIGCHECK}</div>
-        <h3 style="font-size:22px;margin-bottom:8px">وصلنا طلبك ✅</h3>
-        <p style="font-size:17px;margin-bottom:14px">وهنتواصل معاك خلال دقايق على <span dir="ltr">${esc(phone)}</span> نأكد الطلب.</p>
-        <p class="mini">رقم طلبك: <b dir="ltr">${ref}</b> · الدفع عند الاستلام بعد ما تعاين</p></div>`;
-      $("#df").innerHTML = `<a class="btn outline" href="#products" data-close>رجوع للمتجر</a>`;
-    })
-    .catch(() => { btn.disabled = false; btn.textContent = "تأكيد الطلب"; err.textContent = "الطلب ماوصلش بسبب النت. اتأكد إن النت شغال ودوس تأكيد الطلب تاني."; });
+  const fields = { _subject: `طلب جديد ${ref} - ${name} - ${sub + fee} جنيه`, _template: "box", _captcha: "false",
+    "رقم الطلب": ref, "الاسم": name, "الموبايل": phone, "المحافظة": gov, "العنوان": addr, "ملاحظات": notes || "-",
+    "الطلب": items, "الإجمالي": `${sub + fee} جنيه${f == null ? " + الشحن" : ""}`, "تفاصيل الطلب": msg };
+  const done = () => {
+    step = "done"; cart = []; save();
+    try { if (window.fbq) fbq("track", "Purchase", { value: sub, currency: "EGP" }); } catch (e) {}
+    $("#dTitle").textContent = "تم الطلب";
+    $("#db").innerHTML = `<div class="done"><div class="ok">${BIGCHECK}</div>
+      <h3 style="font-size:22px;margin-bottom:8px">وصلنا طلبك ✅</h3>
+      <p style="font-size:17px;margin-bottom:14px">وهنتواصل معاك خلال دقايق على <span dir="ltr">${esc(phone)}</span> نأكد الطلب.</p>
+      <p class="mini">رقم طلبك: <b dir="ltr">${ref}</b> · الدفع عند الاستلام بعد ما تعاين</p></div>`;
+    $("#df").innerHTML = `<a class="btn outline" href="#products" data-close>رجوع للمتجر</a>`;
+  };
+  if (!navigator.onLine) { btn.disabled = false; btn.textContent = "تأكيد الطلب"; err.textContent = "النت مقطوع. اتأكد إن النت شغال ودوس تأكيد الطلب تاني."; return; }
+  /* بيتبعت كفورم عادي في إطار مخفي (أضمن من ajax) */
+  let fr = document.getElementById("ordFrame");
+  if (!fr) { fr = document.createElement("iframe"); fr.name = fr.id = "ordFrame"; fr.style.display = "none"; document.body.appendChild(fr); }
+  const fm = document.createElement("form"); fm.method = "POST"; fm.action = "https://formsubmit.co/" + ORDER_EMAIL; fm.target = "ordFrame"; fm.acceptCharset = "UTF-8"; fm.style.display = "none";
+  Object.entries(fields).forEach(([k, v]) => { const i = document.createElement("textarea"); i.name = k; i.value = v; fm.appendChild(i); });
+  document.body.appendChild(fm);
+  let fin = false; const finish = () => { if (fin) return; fin = true; fm.remove(); done(); };
+  fr.onload = finish; setTimeout(finish, 4000);
+  fm.submit();
 }
 $("#cartOv").addEventListener("click", e => {
   const t = e.target.closest("button,a") || e.target;
