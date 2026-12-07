@@ -6,7 +6,7 @@ const WA = "201068613396";
 /* true = الطلبات والرسايل على واتساب ، false = الطلبات بتوصل على الإيميل والرسايل على ماسنجر */
 const USE_WHATSAPP = false;
 const ORDER_EMAIL = "manshester15@yahoo.com";               /* الطلبات بتوصل هنا */
-const WEB3FORMS_KEY = "";                                    /* مفتاح Web3Forms (بيبعت الطلب على الإيميل اللي فوق) */
+const WEB3FORMS_KEY = "5132f84a-9a8b-460f-8f1f-c48a59cc6a56";                                    /* مفتاح Web3Forms (بيبعت الطلب على الإيميل اللي فوق) */
 const MESSENGER = "https://m.me/61596650491708";             /* رسايل صفحة الفيس */
 const INSTAGRAM = "https://ig.me/m/redcard.eg";              /* رسايل الإنستجرام */
 
