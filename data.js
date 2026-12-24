@@ -259,6 +259,85 @@ window.REDCARD_DATA = {
       "specs": []
     },
     {
+      "id": "hm-bag",
+      "name": "شنطة كروشيه سودا بسلسلة",
+      "price": 350,
+      "tag": "✅ متاح فورًا",
+      "cats": [
+        "handmade",
+        "gifts"
+      ],
+      "imgs": [
+        "img/hm/bag1.jpg"
+      ],
+      "feats": [
+        "شغل إيد بالكامل",
+        "سلسلة فضي تتلبس على الكتف",
+        "شيك للخروجات والمناسبات"
+      ],
+      "specs": []
+    },
+    {
+      "id": "hm-tulip",
+      "name": "باند شعر كروشيه بورد التوليب",
+      "price": 100,
+      "tag": "✅ متاح فورًا",
+      "cats": [
+        "handmade",
+        "gifts"
+      ],
+      "imgs": [
+        "img/hm/tulip1.jpg",
+        "img/hm/tulip2.jpg",
+        "img/hm/tulip3.jpg"
+      ],
+      "feats": [
+        "ورد توليب بمبي على أبيض وأخضر",
+        "بيتربط بسهولة على أي مقاس",
+        "شغل إيد بالكامل"
+      ],
+      "specs": []
+    },
+    {
+      "id": "hm-braid",
+      "name": "هير باند كروشيه ضفيرة",
+      "price": 75,
+      "tag": "✅ متاح فورًا",
+      "cats": [
+        "handmade",
+        "gifts"
+      ],
+      "imgs": [
+        "img/hm/braid1.jpg",
+        "img/hm/braid2.jpg"
+      ],
+      "feats": [
+        "ضفيرة بدرجات الأخضر والأزرق",
+        "دافي وشيك في الشتا",
+        "شغل إيد بالكامل"
+      ],
+      "specs": []
+    },
+    {
+      "id": "hm-scrunchie",
+      "name": "توكة شعر كروشيه",
+      "price": 50,
+      "tag": "✅ متاح فورًا",
+      "cats": [
+        "handmade",
+        "gifts"
+      ],
+      "imgs": [
+        "img/hm/scrunch1.jpg"
+      ],
+      "feats": [
+        "توكة ناعمة مش بتشد الشعر",
+        "ألوان شتوية هادية",
+        "شغل إيد بالكامل"
+      ],
+      "specs": []
+    },
+    {
       "id": "pmwmhm4jb5k4",
       "name": "كوفيه بني صوف",
       "price": 275,
